@@ -11,7 +11,7 @@ document.addEventListener("jogo:partida-perdida", function(evento) {
     let modalidade = parametros.get("modalidade");
 
     window.location.href =
-        "fim-jogo.html"
+        "fim-jogo.php"
         + "?pontuacao=" + resumo.pontuacao
         + "&nivel=" + resumo.nivel
         + "&linhas=" + linhas
@@ -42,7 +42,7 @@ if (
     campoNivel.textContent = nivel;
 
     botaoJogarNovamente.href =
-        "jogo.html"
+        "jogo.php"
         + "?linhas=" + linhas
         + "&colunas=" + colunas
         + "&modalidade=" + modalidade;

@@ -1,4 +1,7 @@
-<!DOCTYPE html> 
+<?php
+require __DIR__ . '/proteger.php';
+?>
+<!DOCTYPE html>
 <html lang="pt-br">
     <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,10 +24,10 @@
             <img class="logo" src="imagens/logo.png" alt="Whack-a-Mole">
 
             <nav class="menu">
-                <a href="novo-jogo.html" class="ativo">Jogo</a>
-                <a href="ranking.html">Ranking</a>
-                <a href="perfil.html" >Meu perfil</a>
-                <a href="index.html">Sair</a>
+                <a href="novo-jogo.php" class="ativo">Jogo</a>
+                <a href="ranking.php">Ranking</a>
+                <a href="perfil.php">Meu perfil</a>
+                <a href="sair.php">Sair</a>
             </nav>
         </header>
         <main>
@@ -62,7 +65,7 @@
             </p>
 
             <p id="voltar-configuracao" hidden>
-                <a href="novo-jogo.html">
+                <a href="novo-jogo.php">
                     Voltar e escolher as configurações
                 </a>
             </p>
@@ -84,7 +87,7 @@
                 </div>
             </div>
 
-            <a href="novo-jogo.html" class="botao-desistir">
+            <a href="novo-jogo.php" class="botao-desistir">
                 Desistir da partida
             </a>
             <section class="historico">

@@ -1,3 +1,7 @@
+<?php
+require __DIR__ . '/proteger.php';
+?>
+
 <!-- planejamento dessa pagina:
  RANKING GLOBAL
 
@@ -30,10 +34,10 @@
             <img class="logo" src="imagens/logo.png" alt="Whack-a-Mole">
 
             <nav class="menu">
-                <a href="novo-jogo.html">Jogo</a>
-                <a href="ranking.html" class="ativo">Ranking</a>
-                <a href="perfil.html">Meu perfil</a>
-                <a href="index.html">Sair</a>
+                <a href="novo-jogo.php">Jogo</a>
+                <a href="ranking.php" class="ativo">Ranking</a>
+                <a href="perfil.php">Meu perfil</a>
+                <a href="sair.php">Sair</a>
             </nav>
         </header>
         
