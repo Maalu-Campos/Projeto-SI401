@@ -89,7 +89,7 @@ body {
     box-shadow: 0 4px 8px #00c4a8;
 }
 
-.form a {
+.form a, .form button[type="submit"] {
     margin: 20px 0 10px;
     display: inline-block;
     align-self: center;
@@ -145,7 +145,7 @@ body {
     font-size: 32px;
 }
 
-.form a.botao-salvar {
+.form .botao-salvar {
     align-self: center;
     margin-top: 15px;
     padding: 10px 20px;
