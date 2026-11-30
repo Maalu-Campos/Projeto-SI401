@@ -44,22 +44,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<!-- Planejamento dessa pagina:
- LOGO / NOME DO JOGO
-
-Entrar
-
-Usuário
-[________________]
-
-Senha
-[________________]
-
-[ Entrar ]
-
-Ainda não possui uma conta?
-Cadastre-se
--->
 <!DOCTYPE html> 
 <html lang="pt-br">
     <head>
