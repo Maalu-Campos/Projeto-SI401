@@ -60,7 +60,7 @@ $historico = $consulta->fetchAll();
         <main>
              <section class="jogo">
             <section class="painel-jogo">
-                <h1 id="nivel-jogo">Nível 1</h1>
+                <h2 id="nivel-jogo">Nível 1</h2>
                 <div class="informacoes-jogo">
              <div>
        <p>Tempo restante</p>
