@@ -25,7 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (strlen($senha) > 72 || strpos($senha, "\0") !== false) {
         $erro = 'Informe uma senha válida de até 72 bytes.';
     } else {
-        require __DIR__ . '/conexao.php';
+        require_once __DIR__ . '/conexao.php';
+        $pdo = obterConexao();
 
         $consulta = $pdo->prepare(
             'INSERT INTO usuarios
