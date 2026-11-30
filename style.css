@@ -93,16 +93,19 @@ body {
     margin: 20px 0 10px;
     display: inline-block;
     align-self: center;
-    background-color:  #00c4a8;
+    background-color: #00c4a8;
     color: #000000;
     width: 150px;
     padding: 10px;
+    border: none;
     border-radius: 12px;
+    font-family: inherit;
     font-size: 32px;
     text-decoration: none;
     text-align: center;
     font-weight: 400;
     box-shadow: 0 4px 8px #2f80ed;
+    cursor: pointer;
 }
 
 .novo-cadastro {
