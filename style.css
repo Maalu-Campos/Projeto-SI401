@@ -80,6 +80,8 @@ body {
     padding: 15px;
     border-radius: 12px;
     font-size: 32px;
+    font-family: inherit;
+    color: #000;
     border: none;
     box-shadow: 0 4px 8px #2f80ed;
 }
@@ -87,6 +89,36 @@ body {
 .campo input.nao-editavel {
     background-color: #2f80ed;
     box-shadow: 0 4px 8px #00c4a8;
+}
+
+/* Formatação dos campos selecionados */
+
+.campo input:focus {
+    outline: 2px solid #2f80ed;
+    outline-offset: 2px;
+}
+
+/* Formatação do preenchimento automático */
+
+.campo input:-webkit-autofill,
+.campo input:-webkit-autofill:hover,
+.campo input:-webkit-autofill:focus {
+    -webkit-box-shadow:
+        0 0 0 1000px #00c4a8 inset,
+        0 4px 8px #2f80ed;
+    -webkit-text-fill-color: #000;
+    font-family: inherit;
+    font-size: 32px;
+}
+
+/* Preenchimento automático dos campos bloqueados */
+
+.campo input.nao-editavel:-webkit-autofill,
+.campo input.nao-editavel:-webkit-autofill:hover,
+.campo input.nao-editavel:-webkit-autofill:focus {
+    -webkit-box-shadow:
+        0 0 0 1000px #2f80ed inset,
+        0 4px 8px #00c4a8;
 }
 
 .form a, .form button[type="submit"] {
@@ -97,14 +129,14 @@ body {
     color: #000000;
     width: 150px;
     padding: 10px;
-    border: none;
     border-radius: 12px;
-    font-family: inherit;
     font-size: 32px;
+    font-family: inherit;
     text-decoration: none;
     text-align: center;
     font-weight: 400;
     box-shadow: 0 4px 8px #2f80ed;
+    border: none;
     cursor: pointer;
 }
 
@@ -399,7 +431,7 @@ a.botao-fim {
     text-align: center;
 }
 
-.painel-jogo h1 {
+.painel-jogo h2 {
     margin: 0;
     font-size: 30px;
     font-weight: 400;

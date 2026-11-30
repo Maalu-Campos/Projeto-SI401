@@ -1,7 +1,10 @@
 <?php
 require __DIR__ . '/proteger.php';
+
+header('Cache-Control: no-store');
 ?>
-<!DOCTYPE html>
+
+<!DOCTYPE html> 
 <html lang="pt-br">
     <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,7 +24,7 @@ require __DIR__ . '/proteger.php';
             <nav class="menu">
                 <a href="novo-jogo.php" class="ativo">Jogo</a>
                 <a href="ranking.php">Ranking</a>
-                <a href="perfil.php">Meu perfil</a>
+                <a href="perfil.php" >Meu perfil</a>
                 <a href="sair.php">Sair</a>
             </nav>
         </header>

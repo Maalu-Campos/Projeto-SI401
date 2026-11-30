@@ -92,10 +92,10 @@ Cadastre-se
                     <?php endif; ?>
                     <button type="submit">Entrar</button>
                 </form>
-                <section class="novo-cadastro">
+                <div class="novo-cadastro">
                     <p>Não possui uma conta?</p> 
                     <a href="cadastro.php">Cadastre-se</a>
-                </section>
+                </div>
         </main>
     </body>
 </html>

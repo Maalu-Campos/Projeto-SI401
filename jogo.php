@@ -1,6 +1,9 @@
 <?php
-require_once __DIR__ . '/proteger.php';
+
+require __DIR__ . '/proteger.php';
 require_once __DIR__ . '/conexao.php';
+
+header('Cache-Control: no-store');
 
 $idUsuario = $_SESSION['usuario_id'];
 
@@ -20,7 +23,7 @@ $consulta->execute([$idUsuario]);
 $historico = $consulta->fetchAll();
 ?>
 
-<!DOCTYPE html>
+<!DOCTYPE html> 
 <html lang="pt-br">
     <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -45,14 +48,14 @@ $historico = $consulta->fetchAll();
             <nav class="menu">
                 <a href="novo-jogo.php" class="ativo">Jogo</a>
                 <a href="ranking.php">Ranking</a>
-                <a href="perfil.php">Meu perfil</a>
+                <a href="perfil.php" >Meu perfil</a>
                 <a href="sair.php">Sair</a>
             </nav>
         </header>
         <main>
              <section class="jogo">
             <section class="painel-jogo">
-                <h1 id="nivel-jogo">Nível 1</h1>
+                <h2 id="nivel-jogo">Nível 1</h2>
                 <div class="informacoes-jogo">
              <div>
        <p>Tempo restante</p>

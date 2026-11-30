@@ -28,25 +28,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         require_once __DIR__ . '/conexao.php';
         $pdo = obterConexao();
 
-        $consulta = $pdo->prepare(
-            'INSERT INTO usuarios
-                (nome, data_nascimento, cpf, telefone, email, username, senha_hash)
-             VALUES (?, ?, ?, ?, ?, ?, ?)'
-        );
+        $cpf = preg_replace('/\D/', '', $dados['cpf']);
 
         try {
-            $consulta->execute([
-                $dados['nome'],
-                $dados['data'],
-                preg_replace('/\D/', '', $dados['cpf']),
-                $dados['telefone'],
-                $dados['email'],
-                $dados['usuario'],
-                password_hash($senha, PASSWORD_DEFAULT),
-            ]);
+            $usuarioExistente = $pdo->prepare('SELECT id FROM usuarios WHERE username = ?');
+            $usuarioExistente->execute([$dados['usuario']]);
 
-            header('Location: index.php');
-            exit;
+            $cpfExistente = $pdo->prepare('SELECT id FROM usuarios WHERE cpf = ?');
+            $cpfExistente->execute([$cpf]);
+
+            if ($usuarioExistente->fetchColumn()) {
+                $erro = 'Esse nome de usuário já está em uso.';
+            } elseif ($cpfExistente->fetchColumn()) {
+                $erro = 'Esse CPF já está cadastrado.';
+            } else {
+                $consulta = $pdo->prepare(
+                    'INSERT INTO usuarios
+                        (nome, data_nascimento, cpf, telefone, email, username, senha_hash)
+                     VALUES (?, ?, ?, ?, ?, ?, ?)'
+                );
+                $consulta->execute([
+                    $dados['nome'],
+                    $dados['data'],
+                    $cpf,
+                    $dados['telefone'],
+                    $dados['email'],
+                    $dados['usuario'],
+                    password_hash($senha, PASSWORD_DEFAULT),
+                ]);
+
+                header('Location: index.php');
+                exit;
+            }
         } catch (PDOException $e) {
             if ((int) ($e->errorInfo[1] ?? 0) !== 1062) {
                 throw $e;
@@ -56,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $usuarioExistente->execute([$dados['usuario']]);
             $erro = $usuarioExistente->fetchColumn()
                 ? 'Esse nome de usuário já está em uso.'
-                : 'Já existe uma conta com um dos dados informados.';
+                : 'Esse CPF já está cadastrado.';
         }
     }
 }
@@ -114,10 +127,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                     <button type="submit">Criar Conta</button>
                 </form>
-                <section class="possui-conta">
+                <div class="possui-conta">
                     <p>Já possui uma conta?</p> 
                     <a href="index.php">Entrar</a>
-                </section>
+                </div>
         </main>
     </body>
 </html>

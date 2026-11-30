@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS usuarios (
     email VARCHAR(254) NOT NULL,
     username VARCHAR(50) NOT NULL,
     senha_hash VARCHAR(255) NOT NULL,
-    UNIQUE KEY uq_usuarios_username (username)
+    UNIQUE KEY uq_usuarios_username (username),
+    UNIQUE KEY uq_usuarios_cpf (cpf)
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS partidas (
