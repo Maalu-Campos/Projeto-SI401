@@ -1,12 +1,7 @@
 <?php
-session_start();
 
+require __DIR__ . '/proteger.php';
 require_once __DIR__ . '/conexao.php';
-
-if (!isset($_SESSION['usuario_id'])) {
-    header('Location: index.php');
-    exit;
-}
 
 $pdo = obterConexao();
 
