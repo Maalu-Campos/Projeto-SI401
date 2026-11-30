@@ -1,3 +1,31 @@
+<?php
+session_start();
+
+require_once __DIR__ . '/conexao.php';
+
+if (!isset($_SESSION['usuario_id'])) {
+    header('Location: index.html');
+    exit;
+}
+
+$idUsuario = $_SESSION['usuario_id'];
+
+$pdo = obterConexao();
+
+$consulta = $pdo->prepare(
+    'SELECT u.nome, p.linhas, p.colunas,
+            p.modalidade, p.pontuacao, p.nivel, p.data_hora
+     FROM partidas p
+     INNER JOIN usuarios u ON p.usuario_id = u.id
+     WHERE p.usuario_id = ?
+     ORDER BY p.data_hora DESC'
+);
+
+$consulta->execute([$idUsuario]);
+
+$historico = $consulta->fetchAll();
+?>
+
 <!DOCTYPE html> 
 <html lang="pt-br">
     <head>
@@ -22,7 +50,7 @@
 
             <nav class="menu">
                 <a href="novo-jogo.html" class="ativo">Jogo</a>
-                <a href="ranking.html">Ranking</a>
+                <a href="ranking.php">Ranking</a>
                 <a href="perfil.html" >Meu perfil</a>
                 <a href="index.html">Sair</a>
             </nav>
@@ -98,22 +126,24 @@
                         <td>Nível</td>
                         <td>Data/hora</td>
                     </tr>
-                    <tr>
-                        <td>Malu</td>
-                        <td>4x4</td>
-                        <td>clássico</td>
-                        <td>42</td>
-                        <td>5</td>
-                        <td>29/09 15:54</td>
-                    </tr>
-                    <tr>
-                        <td>Malu</td>
-                        <td>5x7</td>
-                        <td>explosivo</td>
-                        <td>23</td>
-                        <td>7</td>
-                        <td>29/09 23:24</td>
-                    </tr>
+                    
+<?php if (empty($historico)): ?>
+    <tr>
+        <td colspan="6">Nenhuma partida registrada.</td>
+    </tr>
+<?php else: ?>
+    <?php foreach ($historico as $partida): ?>
+        <tr>
+            <td><?= htmlspecialchars($partida['nome']) ?></td>
+            <td><?= $partida['linhas'] ?>x<?= $partida['colunas'] ?></td>
+            <td><?= $partida['modalidade'] === 'classica' ? 'Clássica' : 'Explosiva' ?></td>
+            <td><?= $partida['pontuacao'] ?></td>
+            <td><?= $partida['nivel'] ?></td>
+            <td><?= date('d/m/Y H:i', strtotime($partida['data_hora'])) ?></td>
+        </tr>
+    <?php endforeach; ?>
+<?php endif; ?>
+
                 </table>
             </section>
 

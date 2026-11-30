@@ -52,7 +52,7 @@ function enviarConfiguracoes(evento) {
         return;
     }
 
-    window.location.href = "jogo.html?linhas=" + linhas
+    window.location.href = "jogo.php?linhas=" + linhas
         + "&colunas=" + colunas
         + "&modalidade=" + modalidade;
 }
