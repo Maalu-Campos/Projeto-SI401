@@ -1,3 +1,14 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['usuario_id'])) {
+    header('Location: index.php');
+    exit;
+}
+
+header('Cache-Control: no-store');
+?>
+
 <!DOCTYPE html> 
 <html lang="pt-br">
     <head>
@@ -16,10 +27,10 @@
             <img class="logo" src="imagens/logo.png" alt="Whack-a-Mole">
 
             <nav class="menu">
-                <a href="novo-jogo.html" class="ativo">Jogo</a>
+                <a href="novo-jogo.php" class="ativo">Jogo</a>
                 <a href="ranking.php">Ranking</a>
-                <a href="perfil.html" >Meu perfil</a>
-                <a href="index.html">Sair</a>
+                <a href="perfil.php" >Meu perfil</a>
+                <a href="sair.php">Sair</a>
             </nav>
         </header>
         <main>
