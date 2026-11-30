@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/proteger.php';
-require __DIR__ . '/conexao.php';
+require_once __DIR__ . '/conexao.php';
+$pdo = obterConexao();
 
 $idUsuario = $_SESSION['usuario_id'];
 
