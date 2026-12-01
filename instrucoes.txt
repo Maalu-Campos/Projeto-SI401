@@ -1,55 +1,149 @@
-ACERTE A TOUPEIRA | SI401 | PARCIAL 3
-Banco e gravação de partidas
-
-1. Instalação local
-
-- No XAMPP, inicie o Apache e o MySQL. Abra http://localhost/phpmyadmin/
-  e importe banco.sql. O script cria o banco acerte_a_toupeira com as tabelas
-  usuarios e partidas. O arquivo também pode ser importado pelo cliente MySQL.
-- Use PHP 8.1 ou posterior com a extensão pdo_mysql. Na configuração local
-  padrão do XAMPP, a conexão usa 127.0.0.1:3306 e root com senha vazia.
-  Se o ambiente for diferente, configure SI401_DB_HOST, SI401_DB_PORT,
-  SI401_DB_NAME, SI401_DB_USER e SI401_DB_PASSWORD no ambiente do PHP.
-  Em um servidor compartilhado, use uma conta com senha e acesso limitado
-  ao banco da aplicação.
-- Coloque conexao.php e salvar_partida.php junto aos arquivos PHP que o grupo
-  integrar. Mantenha banco.sql fora da pasta pública do servidor.
-- Nas páginas PHP que acessam o banco, inclua conexao.php com require_once
-  e use obterConexao() para obter o objeto PDO.
-
-2. Telas após a integração do grupo
-
-- Coloque o site integrado em uma pasta de htdocs e abra essa pasta pelo
-  navegador, por exemplo http://localhost/acerte-a-toupeira/.
-- Crie uma conta e entre. Escolha as dimensões e a modalidade na configuração.
-  Ao perder ou desistir, confira a partida no histórico. Use o perfil para
-  editar seus dados e o ranking para consultar as melhores partidas.
-
-3. Como integrar o login e a gravação de partidas
-
-- O login deve guardar o ID de usuarios em $_SESSION['usuario_id'].
-- Ao perder ou desistir, envie POST para salvar_partida.php com o cookie da
-  sessão e o cabeçalho Content-Type: application/json. Envie números inteiros
-  no JSON. Exemplo de uma partida Explosiva com pontuação negativa:
-  {"linhas":2,"colunas":2,"modalidade":"explosiva","acertosTotais":1,"pontuacao":-2,"nivel":1}
-- A API devolve HTTP 201 e {"sucesso":true,"mensagem":"Partida salva."}.
-  Em caso de erro, o JSON contém sucesso=false e uma mensagem. Avance só
-  depois de sucesso=true. A rotina de envio do jogo deve evitar POSTs
-  duplicados da mesma partida quando houver cliques repetidos.
-- O banco define data_hora no momento da gravação. O usuário é identificado
-  pela sessão, e o corpo do POST não precisa informar usuario_id.
-- Cadastro e login usam usuarios.username e usuarios.senha_hash. Histórico
-  e ranking usam partidas.usuario_id para relacionar partidas aos usuários.
-
-4. Verificação com o site integrado
-
-- Entre em uma conta de teste. Em uma partida Clássica, perca e confira
-  que apareceu uma linha no histórico. Em uma partida Explosiva, clique
-  em uma bomba para ficar com saldo negativo, desista e confira a segunda
-  linha. No banco, confira o ID da conta, a pontuação e a data de cada linha.
-- Entre com uma segunda conta e confirme que a primeira não aparece no
-  histórico dela. Repita a desistência com cliques rápidos e confira que
-  a partida só aparece uma vez.
+ACERTE A TOUPEIRA (WHACK-A-MOLE)
+SI401 - Programação para a Web (2o Semestre / 2026)
+Entrega Final (Parcial 3) - Instruções de Instalação e Execução
 
 
-(O grupo deve acrescentar o link do vídeo a este TXT antes de montar a entrega.)
+
+Integrantes:
+- Pedro Sobreira Soares (RA 174960)
+- Ana Julia Santos (RA 255927)
+- Renan do Nascimento Gonçalvez (RA 266565)
+- Maria Luisa Campos Falcão (RA 266979)
+- Caio de Jesus Lima (RA 292426)
+
+
+Link do vídeo de apresentação:
+https://youtu.be/aK0__FIZ5JE
+
+
+
+
+
+1. REQUISITOS DO AMBIENTE
+------------------------------------------------------------------------
+- Servidor web XAMPP com suporte a PHP 8.1 ou superior (extensão pdo_mysql habilitada) e SGBD MySQL ou MariaDB.
+- Recomendado: pacote XAMPP (Apache + MySQL/MariaDB + PHP).
+
+
+
+
+
+2. CRIAÇÃO DO BANCO DE DADOS E DAS TABELAS
+------------------------------------------------------------------------
+O arquivo "banco.sql" (incluso neste pacote) cria automaticamente o banco
+de dados "acerte_a_toupeira" e as tabelas "usuarios" e "partidas", com
+todas as chaves primárias, estrangeiras e restrições de integridade.
+
+
+
+Opção A - Pelo phpMyAdmin (XAMPP):
+  1. Abra o XAMPP Control Panel e inicie os serviços Apache e MySQL.
+  2. No navegador, acesse: http://localhost/phpmyadmin/
+  3. Clique na aba "Importar" no menu superior.
+  4. Selecione o arquivo "banco.sql" presente na pasta do projeto.
+  5. Clique em "Importar" (ou "Executar") no final da página.
+
+
+
+Opção B - Pelo cliente MySQL (linha de comando):
+  mysql -u root < banco.sql
+
+
+
+
+
+3. CONFIGURAÇÃO DA CONEXÃO COM O BANCO DE DADOS
+------------------------------------------------------------------------
+A conexão com o banco via PDO está centralizada no arquivo "conexao.php"
+
+(função obterConexao()).
+
+Na configuração padrão do XAMPP, nenhuma alteração é necessária:
+- Host: 127.0.0.1
+- Porta: 3306
+- Banco: acerte_a_toupeira
+- Usuário: root
+- Senha: (vazia)
+
+
+Caso o ambiente utilize credenciais ou porta diferentes, os valores podem
+ser ajustados diretamente no arquivo "conexao.php" ou definidos pelas
+seguintes variáveis de ambiente do PHP:
+- SI401_DB_HOST
+- SI401_DB_PORT
+- SI401_DB_NAME
+- SI401_DB_USER
+- SI401_DB_PASSWORD
+
+
+
+
+
+4. COMO EXECUTAR O SITE
+------------------------------------------------------------------------
+
+1. Extraia a pasta do projeto dentro do diretório "htdocs" do XAMPP
+(por exemplo: C:\xampp\htdocs\Projeto-SI401\).
+
+2. Certifique-se de que os serviços Apache e MySQL estão ativos no XAMPP.
+
+3. Acesse pelo navegador:
+   http://localhost/Projeto-SI401/
+   (O servidor carregará automaticamente o arquivo "index.php".)
+
+
+
+
+
+5. FLUXO DE USO DO SISTEMA
+------------------------------------------------------------------------
+
+- Login e Cadastro (acesso público):
+
+ Ao abrir o site, é exibida a tela de login ("index.php"). Caso ainda não
+ exista uma conta, clique em "Cadastre-se" ("cadastro.php") para criar um
+ usuário com nome completo, data de nascimento, CPF, telefone, e-mail,
+ username único e senha (armazenada como hash via password_hash).
+
+
+
+- Acesso restrito por sessão:
+
+  Todas as páginas internas ("novo-jogo.php", "jogo.php", "fim-jogo.php",
+  "perfil.php" e "ranking.php") exigem autenticação via sessão PHP
+  ("proteger.php"). Tentativas de acesso direto sem login redirecionam para "index.php".
+ O endpoint "salvar_partida.php" também valida a sessão antes de gravar resultados.
+
+
+
+- Jogar, Histórico e Desistência:
+
+  Após o login, escolha as dimensões do tabuleiro (entre 4 e 64 buracos) e a modalidade ("Clássica" ou "Explosiva") em "novo-jogo.php". Ao perder
+  um nível ou clicar em "Desistir da partida", o resultado (incluindo pontuação negativa na modalidade Explosiva) é enviado via POST JSON para
+  "salvar_partida.php" e registrado no banco. O histórico individual do jogador autenticado é exibido em "jogo.php".
+
+
+
+- Ranking Global, Perfil e Saída:
+
+  Pelo menu superior é possível acessar "ranking.php" (melhor partida de cada jogador, com pódio dos 3 primeiros e tabela completa),
+ "perfil.php" (edição de nome, e-mail, telefone e senha, mantendo data de nascimento, CPF e username bloqueados) e "sair.php" (encerra a sessão e retorna ao login).
+
+
+6. PRINCIPAIS ARQUIVOS DO PROJETO
+------------------------------------------------------------------------
+- banco.sql : Script SQL de criação do banco e das tabelas.
+- conexao.php : Conexão centralizada com MySQL/MariaDB via PDO.
+- index.php : Tela de login e autenticação (password_verify).
+- cadastro.php  : Cadastro de novos usuários.
+- proteger.php : Verificação centralizada de sessão PHP.
+- sair.php : Encerramento de sessão e retorno ao login.
+- perfil.php : Visualização e edição de dados do usuário logado.
+- novo-jogo.php : Configuração de dimensões e modalidade da partida.
+- jogo.php : Tabuleiro do jogo e histórico do usuário logado.
+- fim-jogo.php : Tela de encerramento com pontuação e nível atingido.
+- ranking.php : Ranking global e pódio dos melhores jogadores.
+- salvar_partida.php : Recebe e grava resultados das partidas via JSON.
+- script.js, niveis.js, personagens.js, pontuacao.js, fluxo-jogo.js: Lógica front-end do jogo em JavaScript.
+- style.css : Folha de estilo externa do projeto.
+- imagens : Imagens e animações utilizadas no jogo.
